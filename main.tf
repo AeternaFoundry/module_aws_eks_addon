@@ -27,5 +27,14 @@ resource "aws_eks_addon" "eks_addons" {
       service_account = pod_identity_association.value.service_account
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

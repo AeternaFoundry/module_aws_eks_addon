@@ -19,6 +19,10 @@ Optional:
     - pod_identity_association (block):
         - role_arn (required)
         - service_account (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -40,6 +44,11 @@ EOT
       role_arn        = string
       service_account = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
